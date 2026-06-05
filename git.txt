@@ -1,0 +1,179 @@
+# =========================================================================
+# დავალება #1 : Git და GitHub-ის საფუძვლები
+# =========================================================================
+
+# --- ნაბიჯი 1: ლოკალური საცავი ---
+# საქაღალდის შექმნა და მასში შესვლა
+mkdir my-first-repo
+cd my-first-repo
+
+# Git-ის ინიციალიზაციც
+git init
+
+# index.html ფაილის შექმნა
+echo "<h1>Hello Git!</h1>" > index.html
+
+# ფაილის მომზადება და პირველი კომიტი
+git add .
+git commit -m "Initial commit: Add index.html"
+
+# --- ნაბიჯი 2: განშტოება ---
+# ახალი შტოს შექმნა და გადართვა
+git branch feature-style
+git switch feature-style
+
+# style.css ფაილის შექმნა
+echo "body { background-color: blue; }" > style.css
+
+# ცვლილების დამატება და დააკომიტება
+git add style.css
+git commit -m "Add style.css file"
+
+# --- ნაბიჯი 3: გაერთიანება ---
+# მთავარ შტოზე დაბრუნება
+git switch main
+
+# feature-style შტოს შემოერთება
+git merge feature-style
+
+# --- ნაბიჯი 4: GitHub ---
+# დისტანციური საცავის დაკავშირება და ატვირთვა
+git remote add origin <თქვენი_GITHUB_URL_აქ>
+git push -u origin main
+
+
+# =========================================================================
+# დავალება #2 : Git და GitHub-ის საფუძვლები
+# =========================================================================
+
+# 1. პროექტის გადმოწერა და შიგნით შესვლა
+git clone https://github.com/octocat/Hello-World.git
+cd Hello-World
+
+# 2. ახალი შტოს შექმნა და გადართვა
+git switch -c feature/add-bio
+
+# 3. ცვლილების შეთანხმება
+# bio.txt ფაილის შექმნა ტექსტით
+echo "ეს არის ჩემი პირველი გუნდური სიმულაცია" > bio.txt
+
+# ფაილის მომზადება და კომიტი
+git add bio.txt
+git commit -m "Add bio.txt file with user description"
+
+# 4. მთავარ შტოზე დაბრუნება და სერვერის განახლება
+git switch master
+git pull origin master
+
+# 5. გაერთიანება (Merge)
+git merge feature/add-bio
+
+
+# =========================================================================
+# დავალება #3 : Git და GitHub-ის საფუძვლები
+# =========================================================================
+
+# --- 1. საწყისი ბაზა ---
+# საქაღალდის შექმნა, შესვლა და ინიციალიზაცია
+mkdir conflict-test
+cd conflict-test
+git init
+
+# index.html ფაილის შექმნა საწყისი ტექსტით
+echo "<h1>საწყისი ტექსტი</h1>" > index.html
+
+# ფაილის დამატება და დააკომიტება
+git add index.html
+git commit -m "Initial commit"
+
+# --- 2. პირველი შტო ---
+# ახალი შტოს შექმნა და გადართვა
+git switch -c feature-apple
+
+# ტექსტის შეცვლა index.html ფაილში
+echo "<h1>მე მიყვარს ვაშლი</h1>" > index.html
+
+# ცვლილების დააკომიტება
+git commit -am "Change text to apple"
+
+# --- 3. მთავარ შტოში დაბრუნება და შეცვლა ---
+# მთავარ შტოზე გადართვა
+git switch main
+
+# იგივე ხაზის შეცვლა index.html ფაილში
+echo "<h1>მე მიყვარს მსხალი</h1>" > index.html
+
+# ცვლილების დააკომიტება
+git commit -am "Change text to pear"
+
+# --- 4. გაერთიანება და მოგვარება ---
+# შტოს შემოერთების მცდელობა (გამოიწვევს კონფლიქტს)
+git merge feature-apple
+
+# კონფლიქტის ხელით მოგვარება index.html ფაილში:
+# (წაშალეთ Git-ის მარკერები <<<<<<<, =======, >>>>>>> და დატოვეთ სასურველი კოდი, მაგალითად:)
+echo "<h1>მე მიყვარს ვაშლი და მსხალი</h1>" > index.html
+
+# --- 5. პროცესის დასრულება ---
+# ფაილის მონიშნვა და გაერთიანების კომიტის დასრულება
+git add index.html
+git commit -m "Resolve merge conflict between main and feature-apple"
+
+
+# =========================================================================
+# დავალება #4 : Git და GitHub-ის საფუძვლები
+# =========================================================================
+
+# --- 1. ბრძანებები ლოკალური მანიპულაციისთვის და ატვირთვისთვის: ---
+# საქაღალდის შექმნა და ინიციალიზაცია
+mkdir advanced-git-test
+cd advanced-git-test
+git init
+
+# საწყისი ფაილის შექმნა და კომიტი
+echo 'console.log("საწყისი ვერსია");' > app.js
+git add app.js
+git commit -m "Initial commit"
+
+# ახალი შტოს შექმნა და გადართვა
+git switch -c feature-test
+
+# ცვლილების დამატება და დააკომიტება
+echo 'console.log("ეს არის Cherry-pick ტესტი");' >> app.js
+git commit -am "Add test log"
+
+# ბოლო კომიტის ID-ის ნახვა
+git log --oneline
+
+# მთავარ შტოზე დაბრუნება
+git switch main
+
+# მხოლოდ კონკრეტული კომიტის გადმოტანა
+git cherry-pick a1b2c3d
+
+# GitHub Actions-ის სტრუქტურის შექმნა
+mkdir -p .github/workflows/
+
+# (შექმენით ფაილი .github/workflows/main.yml და ჩაწერეთ მასში ქვემოთ მოცემული იამლ კოდი)
+
+# სამუშაო პროცესის ფაილის დააკომიტება
+git add .github/workflows/main.yml
+git commit -m "Add GitHub Actions workflow"
+
+# დისტანციურ საცავთან დაკავშირება და ატვირთვა
+git remote add origin <თქვენი_GITHUB_URL_აქ>
+git push -u origin main
+
+
+# --- 2. main.yml ფაილის შინაარსი (.github/workflows/main.yml): ---
+# name: First Action Workflow
+# on:
+#   push:
+#     branches:
+#       - main
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Print a message
+#         run: echo "Hello! GitHub Actions მუშაობს წარმატებით!"
